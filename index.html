@@ -1,0 +1,1558 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metricly — Unit &amp; Currency Converter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'light-primary': '#002452',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#163A70',
+        'light-on-primary-container': '#87A5E2',
+        'light-secondary': '#006B57',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#97F4D9',
+        'light-on-secondary-container': '#00725D',
+        'light-tertiary': '#341C3B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4C3152',
+        'light-on-tertiary-container': '#BC9AC1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E0E2ED',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#747781',
+        'light-outline-variant': '#C4C6D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#ACC7FF',
+        'dark-primary': '#ACC7FF',
+        'dark-on-primary': '#042F65',
+        'dark-primary-container': '#163A70',
+        'dark-on-primary-container': '#87A5E2',
+        'dark-secondary': '#7BD7BD',
+        'dark-on-secondary': '#00382C',
+        'dark-secondary-container': '#007661',
+        'dark-on-secondary-container': '#9DFADE',
+        'dark-tertiary': '#DFBBE4',
+        'dark-on-tertiary': '#412747',
+        'dark-tertiary-container': '#4C3152',
+        'dark-on-tertiary-container': '#BC9AC1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#434750',
+        'dark-on-surface-variant': '#C4C6D1',
+        'dark-outline': '#8E909B',
+        'dark-outline-variant': '#434750',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#3F5E96',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes chartDraw {
+      from { stroke-dashoffset: 1200; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes swapSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(180deg); }
+    }
+    @keyframes valuePulse {
+      0% { opacity: 0.65; transform: translateY(1px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); }
+      60% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-chart-draw {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: chartDraw 380ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .animate-swap-spin {
+      animation: swapSpin 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .animate-value-pulse {
+      animation: valuePulse 160ms ease-out;
+    }
+    .animate-pop-in {
+      animation: popIn 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .animate-spin-slow {
+      animation: spinSlow 800ms linear infinite;
+    }
+    #rate-svg circle {
+      transition: r 120ms ease-out, opacity 120ms ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-chart-draw,
+      .animate-swap-spin,
+      .animate-value-pulse,
+      .animate-pop-in,
+      .animate-spin-slow {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 16V4m0 0L3 8m4-4l4 4"></path>
+              <path d="M17 8v12m0 0l4-4m-4 4l-4-4"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-none">Metricly</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Precision unit &amp; currency workbench</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div id="rate-status-pill" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+            <span id="rate-status-icon" class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">offline_pin</span>
+            <span id="rate-status-text" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Loading ECB rates…</span>
+          </div>
+          <button id="btn-refresh-rates" type="button" aria-label="Fetch latest exchange rates" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-variant hover:text-light-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+            <span id="refresh-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Refresh</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workbench -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Category Navigation & Pinned Favorites -->
+      <section aria-label="Unit categories and favorites" class="flex flex-col gap-gutter-md">
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+          <div id="category-tablist" role="tablist" aria-label="Unit categories" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Pinned Favorites Row -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant mr-1">Pinned:</span>
+          <div id="favorites-bar" class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 12-Column Split Workbench -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column (7 cols): Pair Swapper + Rate Chart / Reference -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Pair Swapper Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h1 id="converter-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Currency converter</h1>
+                <p id="converter-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Two-way conversion at official European Central Bank reference rates</p>
+              </div>
+              <button id="btn-pin-pair" data-component-id="button-icon-ghost" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pin current pair to favorites" class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+                <span id="pin-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+              </button>
+            </header>
+
+            <!-- From Input Well -->
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="from-value" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">From</label>
+                <div id="quick-presets" class="flex flex-wrap items-center gap-1.5">
+                  <!-- Quick preset chips populated by JS -->
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-center">
+                <div class="sm:col-span-7">
+                  <input id="from-value" type="text" inputmode="decimal" value="1000" aria-label="Amount to convert" class="w-full px-3 py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-lg tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors duration-state-change">
+                </div>
+                <div class="sm:col-span-5">
+                  <select id="from-unit" aria-label="Source unit" class="w-full px-3 py-3 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md font-medium focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors duration-state-change"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Swap Divider -->
+            <div class="relative flex items-center justify-center my-0.5">
+              <div class="w-full border-t border-light-outline-variant" aria-hidden="true"></div>
+              <button id="btn-swap" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Swap units" class="absolute inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-all duration-state-change ease-state-change">
+                <span id="swap-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_vert</span>
+              </button>
+            </div>
+
+            <!-- To Output Well -->
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="to-value" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Converted to</label>
+                <span id="to-unit-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">EUR</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-center">
+                <div class="sm:col-span-7">
+                  <input id="to-value" type="text" inputmode="decimal" value="937.91" aria-label="Converted amount" class="w-full px-3 py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-mono text-mono-lg tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors duration-state-change">
+                </div>
+                <div class="sm:col-span-5">
+                  <select id="to-unit" aria-label="Target unit" class="w-full px-3 py-3 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md font-medium focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors duration-state-change"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formula Summary & Actions -->
+            <footer class="pt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span id="rate-primary" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">1 USD = 0.93791 EUR</span>
+                <span id="rate-inverse" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">1 EUR = 1.0662 USD</span>
+                <span id="rate-source-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Source: European Central Bank</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="btn-save-history" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label hover:bg-light-surface-container-high active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-all duration-state-change ease-state-change">
+                  <span id="save-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_add</span>
+                  <span id="save-label" data-design-text-token="label-lg" class="font-label text-label-lg">Save</span>
+                </button>
+                <button id="btn-copy" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-all duration-state-change ease-state-change">
+                  <span id="copy-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                  <span id="copy-label" data-design-text-token="label-lg" class="font-label text-label-lg">Copy result</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Rate Chart / Benchmarks Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 id="chart-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Exchange rate trend</h2>
+                <p id="chart-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">USD to EUR, ECB daily reference rate</p>
+              </div>
+              <div id="timeframe-controls" class="flex items-center gap-1.5">
+                <!-- 7D / 30D / 90D / 1Y chips -->
+              </div>
+            </header>
+
+            <!-- Currency SVG Chart Container -->
+            <p id="chart-message" role="status" data-design-text-token="body-md" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">Loading rate history…</p>
+            <div id="chart-panel" hidden class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <div class="rounded-md bg-light-surface-container-low p-3">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Period low</span>
+                  <span id="stat-low" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">—</span>
+                  <span id="stat-low-time" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums block mt-0.5"></span>
+                </div>
+                <div class="rounded-md bg-light-surface-container-low p-3">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Period high</span>
+                  <span id="stat-high" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">—</span>
+                  <span id="stat-high-time" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums block mt-0.5"></span>
+                </div>
+                <div class="rounded-md bg-light-surface-container-low p-3">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Change</span>
+                  <span id="stat-change" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">—</span>
+                  <span id="stat-change-time" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums block mt-0.5"></span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-full h-48 rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+                  <div id="chart-plot" role="group" tabindex="0" aria-label="Exchange rate trend. Use the left and right arrow keys to read each rate." class="relative w-full h-full rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" style="touch-action: pan-y;">
+                    <svg id="rate-svg" class="w-full h-full" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true">
+                      <!-- Rendered by JS -->
+                    </svg>
+                    <div id="chart-crosshair" hidden aria-hidden="true" class="pointer-events-none absolute inset-y-0 w-px bg-light-on-surface-variant opacity-50"></div>
+                    <div id="chart-dot" aria-hidden="true" class="pointer-events-none absolute w-3 h-3 rounded-full bg-accent border-2 border-light-surface-container-lowest" style="transform: translate(-50%, -50%);"></div>
+                    <div id="chart-tooltip" hidden aria-live="polite" class="pointer-events-none absolute top-0 px-2.5 py-1.5 rounded-DEFAULT bg-light-inverse-surface text-light-inverse-on-surface shadow-sm whitespace-nowrap flex flex-col">
+                      <span id="tooltip-rate" class="font-mono text-mono-sm tabular-nums"></span>
+                      <span id="tooltip-time" class="font-body text-body-sm tabular-nums"></span>
+                    </div>
+                  </div>
+                </div>
+                <div id="chart-axis" class="flex justify-between gap-gutter-sm px-gutter-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"></div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Rate changes</h3>
+                <div tabindex="0" role="region" aria-label="Rate changes with date and time" class="max-h-56 overflow-y-auto rounded-md border border-light-outline-variant focus-visible:outline-2 focus-visible:outline-light-primary">
+                  <table class="w-full text-left">
+                    <thead class="sticky top-0 bg-light-surface-container font-label text-label-md text-light-on-surface-variant">
+                      <tr>
+                        <th scope="col" class="px-3 py-2 font-semibold">Date and time</th>
+                        <th scope="col" id="rate-table-unit" class="px-3 py-2 font-semibold text-right">Rate</th>
+                        <th scope="col" class="px-3 py-2 font-semibold text-right">Change</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rate-table-body"></tbody>
+                  </table>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">The ECB sets one reference rate per working day, normally around 14:10 Frankfurt time, and publishes it around 16:00. There are no rates for weekends or ECB holidays.</p>
+              </div>
+            </div>
+
+            <!-- Physical Units Benchmarks Container (shown for non-currency categories) -->
+            <div id="benchmarks-panel" hidden class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+        </div>
+
+        <!-- Right Column (5 cols): Live All-Units Matrix & History -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <article data-component-id="card-elevated-sidebar" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div role="tablist" aria-label="Comparison and history views" class="inline-flex p-1 rounded-md bg-light-surface-container border border-light-outline-variant gap-1">
+                  <button role="tab" id="tab-matrix" aria-selected="true" aria-controls="panel-matrix" tabindex="0" class="px-3.5 py-1.5 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">All units</span>
+                  </button>
+                  <button role="tab" id="tab-history" aria-selected="false" aria-controls="panel-history" tabindex="-1" class="px-3.5 py-1.5 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">History</span>
+                  </button>
+                </div>
+
+                <span id="matrix-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">12 units</span>
+              </div>
+
+              <!-- Panel 1: All Units Matrix -->
+              <div role="tabpanel" id="panel-matrix" aria-labelledby="tab-matrix" tabindex="0" class="flex flex-col gap-gutter-md">
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-title-md text-light-on-surface-variant pointer-events-none">search</span>
+                  <input id="unit-search" type="search" placeholder="Filter units or symbols..." aria-label="Filter units or symbols" class="w-full pl-10 pr-gutter-md py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors duration-state-change">
+                </label>
+
+                <div id="all-units-list" class="flex flex-col gap-gutter-sm max-h-[340px] overflow-y-auto pr-1">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Panel 2: History -->
+              <div role="tabpanel" id="panel-history" aria-labelledby="tab-history" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Click any saved conversion to restore it.</p>
+                  <button id="btn-clear-history" type="button" class="px-2.5 py-1 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Clear history</span>
+                  </button>
+                </div>
+
+                <div id="history-list" class="flex flex-col gap-gutter-sm">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Local Purchasing Power Card (Currency only) -->
+          <article id="purchasing-power-card" data-component-id="card-elevated-sidebar" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 id="pp-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">What this buys in the Eurozone</h2>
+                <p id="pp-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Figurative purchasing power for 937.91 EUR</p>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">shopping_bag</span>
+            </header>
+
+            <div id="pp-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-sm">
+              <!-- Populated by JS -->
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Illustrative urban averages — actual prices vary by city.
+            </p>
+          </article>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const FALLBACK_DATE = '2026-12-29';
+
+      const CATEGORIES = [
+        {
+          id: 'currency',
+          name: 'Currency',
+          icon: 'currency_exchange',
+          subtitle: 'Two-way conversion at official European Central Bank reference rates',
+          presets: [1, 100, 500, 1000, 5000],
+          defaultFrom: 'USD',
+          defaultTo: 'EUR',
+          // Currency units per 1 EUR: official ECB reference rates for FALLBACK_DATE,
+          // replaced by the latest published rates as soon as they load.
+          units: [
+            { code: 'USD', name: 'US Dollar', factor: 1.0662 },
+            { code: 'EUR', name: 'Euro', factor: 1 },
+            { code: 'GBP', name: 'British Pound', factor: 0.83415 },
+            { code: 'JPY', name: 'Japanese Yen', factor: 173.57 },
+            { code: 'CAD', name: 'Canadian Dollar', factor: 1.5336 },
+            { code: 'AUD', name: 'Australian Dollar', factor: 1.6385 },
+            { code: 'CHF', name: 'Swiss Franc', factor: 0.9242 },
+            { code: 'CNY', name: 'Chinese Yuan', factor: 7.1143 },
+            { code: 'INR', name: 'Indian Rupee', factor: 99.767 },
+            { code: 'MXN', name: 'Mexican Peso', factor: 21.2143 },
+            { code: 'BRL', name: 'Brazilian Real', factor: 6.0564 },
+            { code: 'KRW', name: 'South Korean Won', factor: 1419.4 }
+          ]
+        },
+        {
+          id: 'length',
+          name: 'Length',
+          icon: 'straighten',
+          subtitle: 'Metric, imperial, and nautical distance conversions',
+          presets: [1, 5, 10, 42.195, 100],
+          defaultFrom: 'km',
+          defaultTo: 'mi',
+          units: [
+            { code: 'm', name: 'Meter', factor: 1 },
+            { code: 'km', name: 'Kilometer', factor: 0.001 },
+            { code: 'cm', name: 'Centimeter', factor: 100 },
+            { code: 'mm', name: 'Millimeter', factor: 1000 },
+            { code: 'mi', name: 'Mile', factor: 0.000621371 },
+            { code: 'yd', name: 'Yard', factor: 1.0936133 },
+            { code: 'ft', name: 'Foot', factor: 3.2808399 },
+            { code: 'in', name: 'Inch', factor: 39.370079 },
+            { code: 'nmi', name: 'Nautical Mile', factor: 0.000539957 }
+          ],
+          benchmarks: [
+            { label: 'Marathon distance', value: '42.195 km = 26.219 mi' },
+            { label: 'Soccer pitch length', value: '105 m = 114.83 yd' },
+            { label: 'Cruising altitude', value: '10,668 m = 35,000 ft' },
+            { label: 'Standard ruler', value: '30.48 cm = 12 in (1 ft)' }
+          ]
+        },
+        {
+          id: 'weight',
+          name: 'Weight',
+          icon: 'scale',
+          subtitle: 'Mass and weight conversions for kitchen, shipping, and lab',
+          presets: [1, 2.5, 10, 50, 100],
+          defaultFrom: 'kg',
+          defaultTo: 'lb',
+          units: [
+            { code: 'kg', name: 'Kilogram', factor: 1 },
+            { code: 'g', name: 'Gram', factor: 1000 },
+            { code: 'mg', name: 'Milligram', factor: 1000000 },
+            { code: 't', name: 'Metric Tonne', factor: 0.001 },
+            { code: 'lb', name: 'Pound', factor: 2.2046226 },
+            { code: 'oz', name: 'Ounce', factor: 35.273962 },
+            { code: 'st', name: 'Stone', factor: 0.157473 }
+          ],
+          benchmarks: [
+            { label: 'Carry-on bag limit', value: '10 kg = 22.05 lb' },
+            { label: 'Checked luggage', value: '23 kg = 50.71 lb' },
+            { label: 'Standard butter stick', value: '113.4 g = 4 oz' },
+            { label: 'Metric tonne', value: '1,000 kg = 2,204.62 lb' }
+          ]
+        },
+        {
+          id: 'temperature',
+          name: 'Temperature',
+          icon: 'thermostat',
+          subtitle: 'Celsius, Fahrenheit, and Kelvin thermal scales',
+          presets: [0, 20, 37, 100, 180],
+          defaultFrom: '°C',
+          defaultTo: '°F',
+          isTemperature: true,
+          units: [
+            { code: '°C', name: 'Celsius' },
+            { code: '°F', name: 'Fahrenheit' },
+            { code: 'K', name: 'Kelvin' }
+          ],
+          benchmarks: [
+            { label: 'Water freezing point', value: '0 °C = 32 °F = 273.15 K' },
+            { label: 'Room temperature', value: '20 °C = 68 °F = 293.15 K' },
+            { label: 'Human body temp', value: '37 °C = 98.6 °F = 310.15 K' },
+            { label: 'Water boiling point', value: '100 °C = 212 °F = 373.15 K' }
+          ]
+        },
+        {
+          id: 'volume',
+          name: 'Volume',
+          icon: 'water_drop',
+          subtitle: 'Liquid and dry volume conversions across metric and US customary',
+          presets: [1, 250, 500, 1000, 3.785],
+          defaultFrom: 'L',
+          defaultTo: 'gal',
+          units: [
+            { code: 'L', name: 'Liter', factor: 1 },
+            { code: 'mL', name: 'Milliliter', factor: 1000 },
+            { code: 'gal', name: 'US Gallon', factor: 0.264172 },
+            { code: 'qt', name: 'US Quart', factor: 1.056688 },
+            { code: 'pt', name: 'US Pint', factor: 2.113376 },
+            { code: 'cup', name: 'US Cup', factor: 4.226753 },
+            { code: 'fl oz', name: 'Fluid Ounce', factor: 33.81402 },
+            { code: 'm³', name: 'Cubic Meter', factor: 0.001 }
+          ],
+          benchmarks: [
+            { label: '1 US Cup (baking)', value: '1 cup = 236.59 mL' },
+            { label: 'Standard water bottle', value: '500 mL = 16.91 fl oz' },
+            { label: 'US Gallon jug', value: '1 gal = 3.785 L' },
+            { label: 'Cubic meter', value: '1 m³ = 1,000 L' }
+          ]
+        },
+        {
+          id: 'data',
+          name: 'Data',
+          icon: 'database',
+          subtitle: 'Digital storage in decimal (SI) and binary (IEC) units',
+          presets: [1, 64, 256, 512, 1024],
+          defaultFrom: 'GB',
+          defaultTo: 'MB',
+          units: [
+            { code: 'B', name: 'Byte', factor: 1000000000 },
+            { code: 'KB', name: 'Kilobyte', factor: 1000000 },
+            { code: 'MB', name: 'Megabyte', factor: 1000 },
+            { code: 'GB', name: 'Gigabyte', factor: 1 },
+            { code: 'TB', name: 'Terabyte', factor: 0.001 },
+            { code: 'MiB', name: 'Mebibyte', factor: 953.6743 },
+            { code: 'GiB', name: 'Gibibyte', factor: 0.9313226 }
+          ],
+          benchmarks: [
+            { label: '10 MB photo', value: '10 MB = 10,000 KB' },
+            { label: '4K movie stream / hr', value: '7 GB = 7,000 MB' },
+            { label: 'Binary vs Decimal', value: '1 GiB = 1.074 GB' },
+            { label: '1 Terabyte drive', value: '1 TB = 1,000 GB (931.3 GiB)' }
+          ]
+        },
+        {
+          id: 'speed',
+          name: 'Speed',
+          icon: 'speed',
+          subtitle: 'Road, aviation, maritime, and physics velocity units',
+          presets: [10, 50, 100, 120, 300],
+          defaultFrom: 'km/h',
+          defaultTo: 'mph',
+          units: [
+            { code: 'km/h', name: 'Kilometers / hr', factor: 1 },
+            { code: 'mph', name: 'Miles / hr', factor: 0.621371 },
+            { code: 'm/s', name: 'Meters / sec', factor: 0.277778 },
+            { code: 'kn', name: 'Knots', factor: 0.539957 },
+            { code: 'ft/s', name: 'Feet / sec', factor: 0.911344 }
+          ],
+          benchmarks: [
+            { label: 'Highway speed', value: '100 km/h = 62.14 mph' },
+            { label: 'Brisk walking pace', value: '5 km/h = 3.11 mph' },
+            { label: 'Speed of sound (sea)', value: '1,225 km/h = 340.3 m/s' },
+            { label: '1 Knot (maritime)', value: '1 kn = 1.852 km/h' }
+          ]
+        },
+        {
+          id: 'area',
+          name: 'Area',
+          icon: 'square_foot',
+          subtitle: 'Real estate, land surveying, and architectural area units',
+          presets: [1, 100, 500, 1000, 10000],
+          defaultFrom: 'm²',
+          defaultTo: 'sq ft',
+          units: [
+            { code: 'm²', name: 'Square Meter', factor: 1 },
+            { code: 'km²', name: 'Square Kilometer', factor: 0.000001 },
+            { code: 'ha', name: 'Hectare', factor: 0.0001 },
+            { code: 'sq ft', name: 'Square Foot', factor: 10.76391 },
+            { code: 'sq yd', name: 'Square Yard', factor: 1.19599 },
+            { code: 'acre', name: 'Acre', factor: 0.000247105 },
+            { code: 'sq mi', name: 'Square Mile', factor: 3.861e-7 }
+          ],
+          benchmarks: [
+            { label: 'Compact apartment', value: '50 m² = 538.2 sq ft' },
+            { label: '1 Hectare', value: '1 ha = 10,000 m² = 2.47 acres' },
+            { label: '1 Acre', value: '1 acre = 4,046.86 m²' },
+            { label: 'Basketball court', value: '420 m² = 4,520.8 sq ft' }
+          ]
+        }
+      ];
+
+      let state = {
+        categoryId: 'currency',
+        fromCode: 'USD',
+        toCode: 'EUR',
+        fromValue: 1000,
+        timeframe: '30D',
+        searchQuery: '',
+        activeTab: 'matrix',
+        favorites: [
+          { categoryId: 'currency', fromCode: 'USD', toCode: 'EUR' },
+          { categoryId: 'length', fromCode: 'km', toCode: 'mi' },
+          { categoryId: 'weight', fromCode: 'kg', toCode: 'lb' },
+          { categoryId: 'temperature', fromCode: '°C', toCode: '°F' }
+        ],
+        history: [
+          { categoryId: 'length', fromCode: 'km', toCode: 'mi', fromValue: 42.195, toValue: '26.22', time: '12m ago' },
+          { categoryId: 'weight', fromCode: 'kg', toCode: 'lb', fromValue: 23, toValue: '50.71', time: '1h ago' }
+        ],
+        rateStatus: 'loading', // loading | live | stale (refresh failed, last rates kept) | fallback
+        rateDate: FALLBACK_DATE,
+        rateHistory: [] // [{ date: 'YYYY-MM-DD', rates: { USD: 1.0662, EUR: 1, ... } }], oldest first
+      };
+
+      const PURCHASING_BASKETS = {
+        USD: { region: 'the United States', sym: '$', coffee: 4.75, transit: 2.90, lunch: 16.50, hotel: 185 },
+        EUR: { region: 'the Eurozone', sym: '€', coffee: 2.80, transit: 2.10, lunch: 14.50, hotel: 140 },
+        GBP: { region: 'the United Kingdom', sym: '£', coffee: 3.40, transit: 2.80, lunch: 14.00, hotel: 145 },
+        JPY: { region: 'Japan', sym: '¥', coffee: 450, transit: 220, lunch: 1100, hotel: 14500 },
+        CAD: { region: 'Canada', sym: 'CA$', coffee: 4.50, transit: 3.35, lunch: 18.00, hotel: 195 },
+        AUD: { region: 'Australia', sym: 'A$', coffee: 5.00, transit: 4.20, lunch: 20.00, hotel: 210 },
+        CHF: { region: 'Switzerland', sym: 'CHF ', coffee: 5.20, transit: 3.60, lunch: 24.00, hotel: 220 },
+        CNY: { region: 'China', sym: '¥', coffee: 28, transit: 4, lunch: 38, hotel: 480 },
+        INR: { region: 'India', sym: '₹', coffee: 180, transit: 40, lunch: 350, hotel: 4800 },
+        MXN: { region: 'Mexico', sym: 'MX$', coffee: 65, transit: 10, lunch: 190, hotel: 2100 },
+        BRL: { region: 'Brazil', sym: 'R$', coffee: 12, transit: 5.00, lunch: 45, hotel: 420 },
+        KRW: { region: 'South Korea', sym: '₩', coffee: 4800, transit: 1400, lunch: 11000, hotel: 145000 }
+      };
+
+      const el = {
+        ppCard: document.getElementById('purchasing-power-card'),
+        ppTitle: document.getElementById('pp-title'),
+        ppSubtitle: document.getElementById('pp-subtitle'),
+        ppList: document.getElementById('pp-list'),
+        rateStatusIcon: document.getElementById('rate-status-icon'),
+        rateStatusText: document.getElementById('rate-status-text'),
+        btnRefreshRates: document.getElementById('btn-refresh-rates'),
+        refreshIcon: document.getElementById('refresh-icon'),
+        rateSourceMeta: document.getElementById('rate-source-meta'),
+        categoryTablist: document.getElementById('category-tablist'),
+        favoritesBar: document.getElementById('favorites-bar'),
+        converterTitle: document.getElementById('converter-title'),
+        converterSubtitle: document.getElementById('converter-subtitle'),
+        quickPresets: document.getElementById('quick-presets'),
+        fromValue: document.getElementById('from-value'),
+        toValue: document.getElementById('to-value'),
+        fromUnit: document.getElementById('from-unit'),
+        toUnit: document.getElementById('to-unit'),
+        toUnitBadge: document.getElementById('to-unit-badge'),
+        btnSwap: document.getElementById('btn-swap'),
+        swapIcon: document.getElementById('swap-icon'),
+        btnPinPair: document.getElementById('btn-pin-pair'),
+        pinIcon: document.getElementById('pin-icon'),
+        ratePrimary: document.getElementById('rate-primary'),
+        rateInverse: document.getElementById('rate-inverse'),
+        btnCopy: document.getElementById('btn-copy'),
+        copyIcon: document.getElementById('copy-icon'),
+        copyLabel: document.getElementById('copy-label'),
+        btnSaveHistory: document.getElementById('btn-save-history'),
+        saveIcon: document.getElementById('save-icon'),
+        saveLabel: document.getElementById('save-label'),
+        chartTitle: document.getElementById('chart-title'),
+        chartSubtitle: document.getElementById('chart-subtitle'),
+        timeframeControls: document.getElementById('timeframe-controls'),
+        chartPanel: document.getElementById('chart-panel'),
+        benchmarksPanel: document.getElementById('benchmarks-panel'),
+        rateSvg: document.getElementById('rate-svg'),
+        chartMessage: document.getElementById('chart-message'),
+        chartPlot: document.getElementById('chart-plot'),
+        chartCrosshair: document.getElementById('chart-crosshair'),
+        chartDot: document.getElementById('chart-dot'),
+        chartAxis: document.getElementById('chart-axis'),
+        chartTooltip: document.getElementById('chart-tooltip'),
+        tooltipRate: document.getElementById('tooltip-rate'),
+        tooltipTime: document.getElementById('tooltip-time'),
+        rateTableUnit: document.getElementById('rate-table-unit'),
+        rateTableBody: document.getElementById('rate-table-body'),
+        statLowTime: document.getElementById('stat-low-time'),
+        statHighTime: document.getElementById('stat-high-time'),
+        statChangeTime: document.getElementById('stat-change-time'),
+        statLow: document.getElementById('stat-low'),
+        statHigh: document.getElementById('stat-high'),
+        statChange: document.getElementById('stat-change'),
+        tabMatrix: document.getElementById('tab-matrix'),
+        tabHistory: document.getElementById('tab-history'),
+        panelMatrix: document.getElementById('panel-matrix'),
+        panelHistory: document.getElementById('panel-history'),
+        matrixCount: document.getElementById('matrix-count'),
+        unitSearch: document.getElementById('unit-search'),
+        allUnitsList: document.getElementById('all-units-list'),
+        historyList: document.getElementById('history-list'),
+        btnClearHistory: document.getElementById('btn-clear-history')
+      };
+
+      function getCategory() {
+        return CATEGORIES.find(c => c.id === state.categoryId) || CATEGORIES[0];
+      }
+
+      function convertTemp(val, from, to) {
+        if (from === to) return val;
+        let celsius = val;
+        if (from === '°F') celsius = (val - 32) * (5 / 9);
+        else if (from === 'K') celsius = val - 273.15;
+
+        if (to === '°C') return celsius;
+        if (to === '°F') return (celsius * 9 / 5) + 32;
+        return celsius + 273.15;
+      }
+
+      function convertValue(val, fromCode, toCode, category) {
+        if (isNaN(val)) return 0;
+        if (category.isTemperature) {
+          return convertTemp(val, fromCode, toCode);
+        }
+        const fromU = category.units.find(u => u.code === fromCode);
+        const toU = category.units.find(u => u.code === toCode);
+        if (!fromU || !toU) return val;
+        return (val / fromU.factor) * toU.factor;
+      }
+
+      function formatNum(num, isCurrency) {
+        if (!isFinite(num)) return '0';
+        const abs = Math.abs(num);
+        if (abs === 0) return '0';
+        if (isCurrency) {
+          if (abs >= 100) return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          if (abs >= 1) return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+          return num.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 6 });
+        }
+        if (abs >= 1000) return num.toLocaleString('en-US', { maximumFractionDigits: 2 });
+        if (abs >= 1) return num.toLocaleString('en-US', { maximumFractionDigits: 4 });
+        return num.toLocaleString('en-US', { maximumSignificantDigits: 5 });
+      }
+
+      // Unit rates keep enough digits to match the precision the ECB publishes.
+      function formatRate(num) {
+        if (!isFinite(num)) return '—';
+        if (Math.abs(num) >= 1) return num.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+        return num.toLocaleString('en-US', { minimumSignificantDigits: 5, maximumSignificantDigits: 5 });
+      }
+
+      function formatPct(pct) {
+        const rounded = pct.toFixed(2);
+        if (Number(rounded) === 0) return '0.00%';
+        return `${pct > 0 ? '+' : '−'}${rounded.replace('-', '')}%`;
+      }
+
+      // The ECB fixes its rates at 14:10 Frankfurt time, so noon UTC is always the right calendar day.
+      function rateDay(date) {
+        return new Date(`${date}T12:00:00Z`);
+      }
+
+      function formatRateDate(date) {
+        return rateDay(date).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function formatRateTime(date) {
+        const zone = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', timeZoneName: 'short' })
+          .formatToParts(rateDay(date)).find(p => p.type === 'timeZoneName').value;
+        return `${formatRateDate(date)}, 14:10 ${zone}`;
+      }
+
+      function renderCategories() {
+        el.categoryTablist.innerHTML = CATEGORIES.map(cat => {
+          const active = cat.id === state.categoryId;
+          return `
+            <button
+              role="tab"
+              aria-selected="${active}"
+              data-cat="${cat.id}"
+              type="button"
+              class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full font-label whitespace-nowrap shrink-0 transition-colors duration-state-change ${
+                active
+                  ? 'bg-light-primary text-light-on-primary'
+                  : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-variant hover:text-light-on-surface'
+              }"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">${cat.icon}</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">${cat.name}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderFavorites() {
+        el.favoritesBar.innerHTML = state.favorites.map((fav, idx) => {
+          const active = fav.categoryId === state.categoryId && fav.fromCode === state.fromCode && fav.toCode === state.toCode;
+          return `
+            <button
+              type="button"
+              data-fav-index="${idx}"
+              class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full border font-label transition-colors duration-state-change ${
+                active
+                  ? 'bg-light-surface-variant border-light-primary text-light-primary'
+                  : 'bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low'
+              }"
+            >
+              <span class="material-symbols-outlined text-body-md text-accent" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">${fav.fromCode} → ${fav.toCode}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderUnitSelects() {
+        const cat = getCategory();
+        const optionsHtml = cat.units.map(u => `<option value="${u.code}">${u.code} — ${u.name}</option>`).join('');
+        el.fromUnit.innerHTML = optionsHtml;
+        el.toUnit.innerHTML = optionsHtml;
+        el.fromUnit.value = state.fromCode;
+        el.toUnit.value = state.toCode;
+        el.toUnitBadge.textContent = state.toCode;
+      }
+
+      function renderPresets() {
+        const cat = getCategory();
+        el.quickPresets.innerHTML = cat.presets.map(p => `
+          <button
+            type="button"
+            data-preset="${p}"
+            class="px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-variant hover:text-light-on-surface font-mono text-mono-sm tabular-nums transition-colors duration-state-change"
+          >${p}</button>
+        `).join('');
+      }
+
+      function updatePinButton() {
+        const isPinned = state.favorites.some(f => f.categoryId === state.categoryId && f.fromCode === state.fromCode && f.toCode === state.toCode);
+        el.pinIcon.style.fontVariationSettings = isPinned ? "'FILL' 1" : "'FILL' 0";
+        el.btnPinPair.classList.toggle('text-accent', isPinned);
+      }
+
+      let chartPoints = [];
+      let activePoint = -1;
+
+      function periodStart(lastDate, timeframe) {
+        const d = rateDay(lastDate);
+        if (timeframe === '1Y') d.setUTCFullYear(d.getUTCFullYear() - 1);
+        else if (timeframe === '6M') d.setUTCMonth(d.getUTCMonth() - 6);
+        else d.setUTCDate(d.getUTCDate() - parseInt(timeframe, 10));
+        return d.toISOString().slice(0, 10);
+      }
+
+      function getTrendPoints() {
+        const series = state.rateHistory
+          .filter(day => day.rates[state.fromCode] && day.rates[state.toCode])
+          .map(day => ({ date: day.date, v: day.rates[state.toCode] / day.rates[state.fromCode] }));
+        if (!series.length) return [];
+        series.forEach((p, i) => {
+          p.change = i ? ((p.v - series[i - 1].v) / series[i - 1].v) * 100 : null;
+        });
+        const start = periodStart(series[series.length - 1].date, state.timeframe);
+        return series.filter(p => p.date >= start);
+      }
+
+      function changeClass(pct) {
+        const shown = Number(pct.toFixed(2));
+        return shown > 0 ? 'text-light-secondary' : shown < 0 ? 'text-light-error' : 'text-light-on-surface-variant';
+      }
+
+      function renderTrend() {
+        const pts = getTrendPoints();
+        chartPoints = pts;
+        hideChartPoint();
+        el.chartPanel.hidden = pts.length < 2;
+        el.chartMessage.hidden = pts.length >= 2;
+        if (pts.length < 2) {
+          el.chartMessage.textContent = state.rateStatus === 'loading'
+            ? 'Loading rate history…'
+            : 'Rate history could not be loaded. Select Refresh to try again.';
+          return;
+        }
+
+        const first = pts[0];
+        const last = pts[pts.length - 1];
+        const low = pts.reduce((a, b) => (b.v < a.v ? b : a));
+        const high = pts.reduce((a, b) => (b.v > a.v ? b : a));
+        const span = (high.v - low.v) || 1;
+        const pctChange = ((last.v - first.v) / first.v) * 100;
+
+        el.statLow.textContent = formatRate(low.v);
+        el.statLowTime.textContent = formatRateTime(low.date);
+        el.statHigh.textContent = formatRate(high.v);
+        el.statHighTime.textContent = formatRateTime(high.date);
+        el.statChange.textContent = formatPct(pctChange);
+        el.statChange.className = `font-mono text-mono-md tabular-nums ${changeClass(pctChange)}`;
+        el.statChangeTime.textContent = `Since ${formatRateTime(first.date)}`;
+
+        const t0 = rateDay(first.date).getTime();
+        const t1 = rateDay(last.date).getTime();
+        pts.forEach(p => {
+          p.x = ((rateDay(p.date).getTime() - t0) / (t1 - t0)) * 580 + 10;
+          p.y = 140 - ((p.v - low.v) / span) * 110;
+        });
+
+        const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L ${last.x.toFixed(1)} 155 L ${first.x.toFixed(1)} 155 Z`;
+        const strokeHex = pctChange >= 0 ? '#006B57' : '#002452';
+
+        el.rateSvg.innerHTML = `
+          <defs>
+            <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeHex}" stop-opacity="0.20"/>
+              <stop offset="100%" stop-color="${strokeHex}" stop-opacity="0.01"/>
+            </linearGradient>
+          </defs>
+          <path d="${areaPath}" fill="url(#trendFill)"/>
+          <path d="${linePath}" pathLength="1200" fill="none" stroke="${strokeHex}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-chart-draw"/>
+        `;
+        moveChartDot(last);
+        el.chartAxis.innerHTML = `<span>${formatRateTime(first.date)}</span><span class="text-right">${formatRateTime(last.date)}</span>`;
+
+        el.rateTableUnit.textContent = `1 ${state.fromCode} in ${state.toCode}`;
+        el.rateTableBody.innerHTML = pts.slice().reverse().map(p => `
+          <tr class="border-t border-light-outline-variant">
+            <td class="px-3 py-2 font-body text-body-sm text-light-on-surface tabular-nums">${formatRateTime(p.date)}</td>
+            <td class="px-3 py-2 font-mono text-mono-sm text-light-on-surface tabular-nums text-right">${formatRate(p.v)}</td>
+            <td class="px-3 py-2 font-mono text-mono-sm tabular-nums text-right ${p.change === null ? '' : changeClass(p.change)}">${p.change === null ? '—' : formatPct(p.change)}</td>
+          </tr>
+        `).join('');
+        el.rateTableBody.closest('[role="region"]').scrollTop = 0;
+      }
+
+      function moveChartDot(p) {
+        el.chartDot.style.left = `${p.x / 6}%`;
+        el.chartDot.style.top = `${p.y / 1.6}%`;
+      }
+
+      function showChartPoint(index) {
+        const p = chartPoints[index];
+        if (!p) return;
+        activePoint = index;
+        moveChartDot(p);
+        el.chartCrosshair.style.left = `${p.x / 6}%`;
+        el.chartCrosshair.hidden = false;
+        el.tooltipRate.textContent = `1 ${state.fromCode} = ${formatRate(p.v)} ${state.toCode}`;
+        el.tooltipTime.textContent = formatRateTime(p.date);
+        el.chartTooltip.hidden = false;
+        // Sit beside the crosshair, on whichever side has room, and never leave the plot.
+        const plotWidth = el.chartPlot.clientWidth;
+        const tipWidth = el.chartTooltip.offsetWidth;
+        const x = (p.x / 600) * plotWidth;
+        const left = p.x < 300 ? x + 10 : x - tipWidth - 10;
+        el.chartTooltip.style.left = `${Math.max(0, Math.min(left, plotWidth - tipWidth))}px`;
+      }
+
+      function hideChartPoint() {
+        activePoint = -1;
+        el.chartCrosshair.hidden = true;
+        el.chartTooltip.hidden = true;
+        const last = chartPoints[chartPoints.length - 1];
+        if (last && last.x !== undefined) moveChartDot(last);
+      }
+
+      function renderChartOrBenchmarks() {
+        const cat = getCategory();
+        if (cat.id === 'currency') {
+          el.chartTitle.textContent = 'Exchange rate trend';
+          el.chartSubtitle.textContent = `${state.fromCode} to ${state.toCode}, ECB daily reference rate`;
+          el.benchmarksPanel.hidden = true;
+
+          const frames = ['7D', '30D', '90D', '6M', '1Y'];
+          el.timeframeControls.innerHTML = frames.map(tf => {
+            const active = tf === state.timeframe;
+            return `
+              <button
+                type="button"
+                data-tf="${tf}"
+                aria-pressed="${active}"
+                class="px-3 py-1 rounded-full font-label transition-colors duration-state-change ${
+                  active
+                    ? 'bg-light-primary text-light-on-primary'
+                    : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-variant'
+                }"
+              >
+                <span data-design-text-token="label-md" class="font-label text-label-md">${tf}</span>
+              </button>
+            `;
+          }).join('');
+
+          renderTrend();
+        } else {
+          el.chartTitle.textContent = `${cat.name} quick benchmarks`;
+          el.chartSubtitle.textContent = 'Everyday reference points for fast sanity checks';
+          el.timeframeControls.innerHTML = '';
+          el.chartPanel.hidden = true;
+          el.chartMessage.hidden = true;
+          el.benchmarksPanel.hidden = false;
+
+          el.benchmarksPanel.innerHTML = (cat.benchmarks || []).map(b => `
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">${b.label}</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">${b.value}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderMatrix() {
+        const cat = getCategory();
+        const query = state.searchQuery.trim().toLowerCase();
+        const filtered = cat.units.filter(u =>
+          !query || u.code.toLowerCase().includes(query) || u.name.toLowerCase().includes(query)
+        );
+        el.matrixCount.textContent = `${filtered.length} units`;
+
+        el.allUnitsList.innerHTML = filtered.map(u => {
+          const val = convertValue(state.fromValue, state.fromCode, u.code, cat);
+          const isTarget = u.code === state.toCode;
+          const isSource = u.code === state.fromCode;
+          return `
+            <div
+              role="button"
+              tabindex="0"
+              data-unit-code="${u.code}"
+              data-component-id="card-interactive-2"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="rounded-md border p-3 flex items-center justify-between gap-gutter-sm cursor-pointer transition-colors duration-state-change ${
+                isTarget
+                  ? 'bg-light-surface-variant border-light-primary'
+                  : 'bg-light-surface-container-low border-light-outline-variant hover:bg-light-surface-variant'
+              }"
+            >
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface truncate">${u.name}</span>
+                  ${isSource ? '<span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Base</span>' : ''}
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${u.code}</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">${formatNum(val, cat.id === 'currency')}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderHistory() {
+        if (state.history.length === 0) {
+          el.historyList.innerHTML = `
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg text-center">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No saved conversions yet. Click Save on any result to keep it here.</p>
+            </div>
+          `;
+          return;
+        }
+        el.historyList.innerHTML = state.history.map((item, idx) => `
+          <div
+            role="button"
+            tabindex="0"
+            data-history-index="${idx}"
+            class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-gutter-sm hover:bg-light-surface-variant cursor-pointer transition-colors duration-state-change"
+          >
+            <div class="flex flex-col">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">${item.fromValue} ${item.fromCode} → ${item.toValue} ${item.toCode}</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant capitalize">${item.categoryId}</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0">${item.time}</span>
+          </div>
+        `).join('');
+      }
+
+      function updateCalculation(fromInputTriggered) {
+        const cat = getCategory();
+        const isCurr = cat.id === 'currency';
+        if (fromInputTriggered) {
+          const parsed = parseFloat(String(el.fromValue.value).replace(/,/g, ''));
+          state.fromValue = isNaN(parsed) ? 0 : parsed;
+          const res = convertValue(state.fromValue, state.fromCode, state.toCode, cat);
+          el.toValue.value = formatNum(res, isCurr);
+        } else {
+          const parsedTo = parseFloat(String(el.toValue.value).replace(/,/g, ''));
+          const safeTo = isNaN(parsedTo) ? 0 : parsedTo;
+          state.fromValue = convertValue(safeTo, state.toCode, state.fromCode, cat);
+          el.fromValue.value = formatNum(state.fromValue, isCurr);
+        }
+
+        if (cat.isTemperature) {
+          const unitTest = convertValue(0, state.fromCode, state.toCode, cat);
+          el.ratePrimary.textContent = `0 ${state.fromCode} = ${formatNum(unitTest, false)} ${state.toCode}`;
+          el.rateInverse.textContent = state.fromCode === '°C' && state.toCode === '°F'
+            ? 'Formula: (°C × 9/5) + 32 = °F'
+            : `Scale conversion: ${state.fromCode} ↔ ${state.toCode}`;
+        } else {
+          const unitRate = convertValue(1, state.fromCode, state.toCode, cat);
+          const invRate = convertValue(1, state.toCode, state.fromCode, cat);
+          el.ratePrimary.textContent = `1 ${state.fromCode} = ${isCurr ? formatRate(unitRate) : formatNum(unitRate, false)} ${state.toCode}`;
+          el.rateInverse.textContent = `1 ${state.toCode} = ${isCurr ? formatRate(invRate) : formatNum(invRate, false)} ${state.fromCode}`;
+        }
+
+        el.toUnitBadge.textContent = state.toCode;
+        if (isCurr) {
+          el.rateSourceMeta.textContent = `Source: European Central Bank • ${formatRateTime(state.rateDate)}${state.rateStatus === 'fallback' ? ' (built-in copy)' : ''}`;
+        } else {
+          el.rateSourceMeta.textContent = 'Source: Exact SI / ISO standard definition';
+        }
+        renderMatrix();
+        renderPurchasingPower();
+        updatePinButton();
+      }
+
+      function renderPurchasingPower() {
+        const cat = getCategory();
+        if (cat.id !== 'currency') {
+          el.ppCard.hidden = true;
+          return;
+        }
+        el.ppCard.hidden = false;
+        const basket = PURCHASING_BASKETS[state.toCode] || PURCHASING_BASKETS.USD;
+        const converted = convertValue(state.fromValue, state.fromCode, state.toCode, cat);
+
+        el.ppTitle.textContent = `What this buys in ${basket.region}`;
+        el.ppSubtitle.textContent = `Figurative purchasing power for ${formatNum(converted, true)} ${state.toCode}`;
+
+        const items = [
+          { icon: 'local_cafe', label: 'Espresso / coffee', unitPrice: basket.coffee },
+          { icon: 'directions_subway', label: 'City transit ride', unitPrice: basket.transit },
+          { icon: 'restaurant', label: 'Casual lunch', unitPrice: basket.lunch },
+          { icon: 'hotel', label: 'Boutique hotel night', unitPrice: basket.hotel }
+        ];
+
+        el.ppList.innerHTML = items.map(item => {
+          const qty = converted / item.unitPrice;
+          const qtyLabel = qty >= 10 ? `~${Math.round(qty).toLocaleString('en-US')}×` : qty >= 0.1 ? `~${qty.toFixed(1)}×` : '< 0.1×';
+          return `
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-3 py-2.5 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">${item.icon}</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">${item.label}</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">~${basket.sym}${item.unitPrice.toLocaleString('en-US')} each</span>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">${qtyLabel}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function switchCategory(catId) {
+        state.categoryId = catId;
+        const cat = getCategory();
+        state.fromCode = cat.defaultFrom;
+        state.toCode = cat.defaultTo;
+        state.fromValue = cat.presets[1] || 1;
+        state.searchQuery = '';
+        el.unitSearch.value = '';
+        el.converterTitle.textContent = `${cat.name} converter`;
+        el.converterSubtitle.textContent = cat.subtitle;
+        el.fromValue.value = state.fromValue;
+
+        renderCategories();
+        renderFavorites();
+        renderUnitSelects();
+        renderPresets();
+        updateCalculation(true);
+        renderChartOrBenchmarks();
+      }
+
+      // Event Listeners
+      el.categoryTablist.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (btn) switchCategory(btn.dataset.cat);
+      });
+
+      el.favoritesBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-fav-index]');
+        if (!btn) return;
+        const fav = state.favorites[Number(btn.dataset.favIndex)];
+        if (!fav) return;
+        state.categoryId = fav.categoryId;
+        state.fromCode = fav.fromCode;
+        state.toCode = fav.toCode;
+        const cat = getCategory();
+        el.converterTitle.textContent = `${cat.name} converter`;
+        el.converterSubtitle.textContent = cat.subtitle;
+        renderCategories();
+        renderFavorites();
+        renderUnitSelects();
+        renderPresets();
+        updateCalculation(true);
+        renderChartOrBenchmarks();
+      });
+
+      el.quickPresets.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preset]');
+        if (!btn) return;
+        el.fromValue.value = btn.dataset.preset;
+        updateCalculation(true);
+      });
+
+      el.fromValue.addEventListener('input', () => updateCalculation(true));
+      el.toValue.addEventListener('input', () => updateCalculation(false));
+
+      el.fromUnit.addEventListener('change', () => {
+        state.fromCode = el.fromUnit.value;
+        updateCalculation(true);
+        renderChartOrBenchmarks();
+        renderFavorites();
+      });
+
+      el.toUnit.addEventListener('change', () => {
+        state.toCode = el.toUnit.value;
+        updateCalculation(true);
+        renderChartOrBenchmarks();
+        renderFavorites();
+      });
+
+      function triggerAnim(node, cls) {
+        if (!node) return;
+        node.classList.remove(cls);
+        void node.offsetWidth;
+        node.classList.add(cls);
+      }
+
+      el.btnSwap.addEventListener('click', () => {
+        const tmp = state.fromCode;
+        state.fromCode = state.toCode;
+        state.toCode = tmp;
+        el.fromUnit.value = state.fromCode;
+        el.toUnit.value = state.toCode;
+        triggerAnim(el.swapIcon, 'animate-swap-spin');
+        triggerAnim(el.toValue, 'animate-value-pulse');
+        updateCalculation(true);
+        renderChartOrBenchmarks();
+        renderFavorites();
+      });
+
+      el.btnPinPair.addEventListener('click', () => {
+        const existsIdx = state.favorites.findIndex(f =>
+          f.categoryId === state.categoryId && f.fromCode === state.fromCode && f.toCode === state.toCode
+        );
+        if (existsIdx >= 0) {
+          state.favorites.splice(existsIdx, 1);
+        } else {
+          state.favorites.unshift({ categoryId: state.categoryId, fromCode: state.fromCode, toCode: state.toCode });
+          if (state.favorites.length > 6) state.favorites.pop();
+        }
+        triggerAnim(el.pinIcon, 'animate-pop-in');
+        renderFavorites();
+        updatePinButton();
+      });
+
+      el.btnCopy.addEventListener('click', () => {
+        const text = `${el.toValue.value} ${state.toCode}`;
+        try {
+          if (navigator.clipboard) navigator.clipboard.writeText(text);
+        } catch (err) {}
+        el.copyIcon.textContent = 'check';
+        el.copyLabel.textContent = 'Copied';
+        el.btnCopy.classList.remove('bg-light-primary', 'hover:bg-light-primary-container');
+        el.btnCopy.classList.add('bg-light-secondary');
+        triggerAnim(el.copyIcon, 'animate-pop-in');
+        setTimeout(() => {
+          el.copyIcon.textContent = 'content_copy';
+          el.copyLabel.textContent = 'Copy result';
+          el.btnCopy.classList.remove('bg-light-secondary');
+          el.btnCopy.classList.add('bg-light-primary', 'hover:bg-light-primary-container');
+        }, 1400);
+      });
+
+      el.btnSaveHistory.addEventListener('click', () => {
+        state.history.unshift({
+          categoryId: state.categoryId,
+          fromCode: state.fromCode,
+          toCode: state.toCode,
+          fromValue: formatNum(state.fromValue, state.categoryId === 'currency'),
+          toValue: el.toValue.value,
+          time: 'Just now'
+        });
+        if (state.history.length > 10) state.history.pop();
+        el.saveIcon.textContent = 'check';
+        el.saveLabel.textContent = 'Saved';
+        triggerAnim(el.saveIcon, 'animate-pop-in');
+        setTimeout(() => {
+          el.saveIcon.textContent = 'bookmark_add';
+          el.saveLabel.textContent = 'Save';
+        }, 1200);
+        renderHistory();
+      });
+
+      el.timeframeControls.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tf]');
+        if (!btn) return;
+        state.timeframe = btn.dataset.tf;
+        renderChartOrBenchmarks();
+      });
+
+      function pointFromPointer(e) {
+        const box = el.chartPlot.getBoundingClientRect();
+        const x = ((e.clientX - box.left) / box.width) * 600;
+        let nearest = 0;
+        chartPoints.forEach((p, i) => {
+          if (Math.abs(p.x - x) < Math.abs(chartPoints[nearest].x - x)) nearest = i;
+        });
+        showChartPoint(nearest);
+      }
+      el.chartPlot.addEventListener('pointermove', pointFromPointer);
+      el.chartPlot.addEventListener('pointerdown', pointFromPointer);
+      el.chartPlot.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') hideChartPoint();
+      });
+      el.chartPlot.addEventListener('blur', hideChartPoint);
+      el.chartPlot.addEventListener('focus', () => {
+        if (activePoint < 0) showChartPoint(chartPoints.length - 1);
+      });
+      el.chartPlot.addEventListener('keydown', (e) => {
+        const end = chartPoints.length - 1;
+        const from = activePoint < 0 ? end : activePoint;
+        const target = { ArrowLeft: from - 1, ArrowRight: from + 1, Home: 0, End: end }[e.key];
+        if (target === undefined) return;
+        e.preventDefault();
+        showChartPoint(Math.min(end, Math.max(0, target)));
+      });
+
+      el.unitSearch.addEventListener('input', () => {
+        state.searchQuery = el.unitSearch.value;
+        renderMatrix();
+      });
+
+      el.allUnitsList.addEventListener('click', (e) => {
+        const row = e.target.closest('[data-unit-code]');
+        if (!row) return;
+        state.toCode = row.dataset.unitCode;
+        el.toUnit.value = state.toCode;
+        updateCalculation(true);
+        renderChartOrBenchmarks();
+        renderFavorites();
+      });
+
+      el.historyList.addEventListener('click', (e) => {
+        const row = e.target.closest('[data-history-index]');
+        if (!row) return;
+        const item = state.history[Number(row.dataset.historyIndex)];
+        if (!item) return;
+        state.categoryId = item.categoryId;
+        state.fromCode = item.fromCode;
+        state.toCode = item.toCode;
+        state.fromValue = parseFloat(String(item.fromValue).replace(/,/g, '')) || 1;
+        el.fromValue.value = state.fromValue;
+        const cat = getCategory();
+        el.converterTitle.textContent = `${cat.name} converter`;
+        el.converterSubtitle.textContent = cat.subtitle;
+        renderCategories();
+        renderFavorites();
+        renderUnitSelects();
+        renderPresets();
+        updateCalculation(true);
+        renderChartOrBenchmarks();
+      });
+
+      el.btnClearHistory.addEventListener('click', () => {
+        state.history = [];
+        renderHistory();
+      });
+
+      function switchRightTab(tabName) {
+        state.activeTab = tabName;
+        const isMatrix = tabName === 'matrix';
+        el.tabMatrix.setAttribute('aria-selected', String(isMatrix));
+        el.tabHistory.setAttribute('aria-selected', String(!isMatrix));
+        el.panelMatrix.hidden = !isMatrix;
+        el.panelHistory.hidden = isMatrix;
+
+        el.tabMatrix.className = isMatrix
+          ? 'px-3.5 py-1.5 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label transition-colors duration-state-change'
+          : 'px-3.5 py-1.5 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change';
+
+        el.tabHistory.className = !isMatrix
+          ? 'px-3.5 py-1.5 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label transition-colors duration-state-change'
+          : 'px-3.5 py-1.5 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface font-label transition-colors duration-state-change';
+      }
+
+      el.tabMatrix.addEventListener('click', () => switchRightTab('matrix'));
+      el.tabHistory.addEventListener('click', () => switchRightTab('history'));
+
+      function updateRateStatusUI() {
+        if (state.rateStatus === 'loading') {
+          el.rateStatusIcon.textContent = 'sync';
+          el.rateStatusIcon.className = 'material-symbols-outlined text-body-md text-light-primary animate-spin-slow';
+          if (el.refreshIcon) el.refreshIcon.classList.add('animate-spin-slow');
+          el.rateStatusText.textContent = 'Fetching latest ECB rates…';
+        } else if (state.rateStatus === 'live') {
+          el.rateStatusIcon.textContent = 'verified';
+          el.rateStatusIcon.className = 'material-symbols-outlined text-body-md text-light-secondary';
+          if (el.refreshIcon) el.refreshIcon.classList.remove('animate-spin-slow');
+          el.rateStatusText.textContent = `ECB rates • ${formatRateTime(state.rateDate)}`;
+        } else {
+          el.rateStatusIcon.textContent = 'offline_pin';
+          el.rateStatusIcon.className = 'material-symbols-outlined text-body-md text-accent';
+          if (el.refreshIcon) el.refreshIcon.classList.remove('animate-spin-slow');
+          const reason = state.rateStatus === 'stale' ? 'Refresh failed, showing' : 'Offline, showing';
+          el.rateStatusText.textContent = `${reason} ECB rates • ${formatRateTime(state.rateDate)}`;
+        }
+      }
+
+      // One request returns every daily ECB rate for the past year. The newest day drives the
+      // converter and the full set drives the trend, so the two always agree.
+      async function loadRates(isRefresh) {
+        state.rateStatus = 'loading';
+        updateRateStatusUI();
+        const units = CATEGORIES.find(c => c.id === 'currency').units;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        try {
+          const from = new Date(Date.now() - 380 * 86400000).toISOString().slice(0, 10);
+          const quotes = units.map(u => u.code).filter(code => code !== 'EUR').join(',');
+          const res = await fetch(`https://api.frankfurter.dev/v2/rates?base=EUR&quotes=${quotes}&from=${from}&providers=ECB`, {
+            signal: controller.signal,
+            cache: isRefresh ? 'no-cache' : 'default'
+          });
+          if (!res.ok) throw new Error(`Rates request failed: ${res.status}`);
+          const byDate = {};
+          for (const row of await res.json()) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(row.date) || !(row.rate > 0)) continue;
+            byDate[row.date] = byDate[row.date] || { EUR: 1 };
+            byDate[row.date][row.quote] = row.rate;
+          }
+          const history = Object.keys(byDate).sort().map(date => ({ date, rates: byDate[date] }));
+          // Only use a day that has every currency, so all conversions share one timestamp.
+          const latest = history.filter(day => units.every(u => day.rates[u.code])).pop();
+          if (!latest) throw new Error('Rates response was incomplete');
+          units.forEach(u => { u.factor = latest.rates[u.code]; });
+          state.rateHistory = history.filter(day => day.date <= latest.date);
+          state.rateDate = latest.date;
+          state.rateStatus = 'live';
+        } catch (err) {
+          console.error('Could not load ECB rates', err);
+          state.rateStatus = state.rateHistory.length ? 'stale' : 'fallback';
+        } finally {
+          clearTimeout(timer);
+        }
+        updateRateStatusUI();
+        updateCalculation(true);
+        renderChartOrBenchmarks();
+      }
+
+      el.btnRefreshRates.addEventListener('click', () => loadRates(true));
+
+      // Initial render
+      renderCategories();
+      renderFavorites();
+      renderUnitSelects();
+      renderPresets();
+      updateRateStatusUI();
+      updateCalculation(true);
+      renderChartOrBenchmarks();
+      renderHistory();
+      loadRates(false);
+    })();
+  </script>
+
+
+</body></html>
